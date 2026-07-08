@@ -41,7 +41,31 @@ alias -g VIM='| xargs nvim'
 alias -g JQ='| jq'
 
 AUTO_NOTIFY_IGNORE+=("git")
+fpath+=~/.zfunc
+
 zstyle ":completion:*:commands" rehash 1
+
+function apple_interface_style() {
+  (defaults read -g AppleInterfaceStyle 2>/dev/null || echo 'light' ) \
+    | tr '[:upper:]' '[:lower:]'
+}
+
+function sesh-sessions() {
+  {
+    exec </dev/tty
+    exec <&1
+    local session
+    session=$(sesh list -t -c | fzf --height 40% --reverse --border-label ' sesh ' --border --prompt '⚡  ')
+    zle reset-prompt > /dev/null 2>&1 || true
+    [[ -z "$session" ]] && return
+    sesh connect $session
+  }
+}
+
+zle     -N             sesh-sessions
+bindkey -M emacs '\es' sesh-sessions
+bindkey -M vicmd '\es' sesh-sessions
+bindkey -M viins '\es' sesh-sessions
 
 DISABLE_CORRECTION="true"
 COMPLETION_WAITING_DOTS="true"
@@ -91,7 +115,16 @@ export PATH="/opt/homebrew/opt/curl/bin:$PATH"
 
 [ -f ~/.tars/shell/.tars.zsh ] && source ~/.tars/shell/.tars.zsh
 
+[ -f ~/.ya.bash ] && source ~/.ya.bash
+
 # export PATH="/opt/homebrew/opt/pyside@2/bin:$PATH"
 
 # The next line enables shell completion for TARS utility
 [ -f ~/.tars/shell/rc_ext.zsh ] && source ~/.tars/shell/rc_ext.zsh
+export NODE_EXTRA_CA_CERTS=/etc/ssl/certs/YandexInternalCA.pem
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/mr-valiev/.lmstudio/bin"
+# End of LM Studio CLI section
+
+export STEFANIA_PYTHON=/Users/mr-valiev/.venvs/stefania/bin/python

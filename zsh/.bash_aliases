@@ -30,6 +30,11 @@ if [ -f $k8s_bashrc ]; then
   source $k8s_bashrc
 fi
 
+ya_bashrc="$HOME/.ya.bash"
+if [ -f $ya_bashrc ]; then
+  source $ya_bashrc
+fi
+
 bash_aliases="~/.bash_aliases"
 
 export TERM=screen-256color
@@ -108,29 +113,7 @@ function json2yaml() {
 }
 
 function venv() {
-
-}
-
-function sesh-sessions() {
-  {
-    exec </dev/tty
-    exec <&1
-    local session
-    session=$(sesh list -t -c | fzf --height 40% --reverse --border-label ' sesh ' --border --prompt '⚡  ')
-    zle reset-prompt > /dev/null 2>&1 || true
-    [[ -z "$session" ]] && return
-    sesh connect $session
-  }
-}
-
-zle     -N             sesh-sessions
-bindkey -M emacs '\es' sesh-sessions
-bindkey -M vicmd '\es' sesh-sessions
-bindkey -M viins '\es' sesh-sessions
-
-fuction apple_interface_style() {
-  (defaults read -g AppleInterfaceStyle 2>/dev/null || echo 'light' ) \
-    | tr '[:upper:]' '[:lower:]'
+  echo ""
 }
 
 # Bat themes

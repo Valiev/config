@@ -23,12 +23,6 @@ brew install \
   jq \
   ;
 
-# k8s
-brew install \
-  kubectl \
-  kustomize \
-  ;
-
 # tmux & terminal
 brew install \
   iterm2 \
@@ -46,20 +40,12 @@ brew install \
   pre-commit \
   gh \
   git-delta \
-  ;
-
-# internet
-brew install \
-  google-chrome \
-  pritunl \
-  outline \
+  arc \
   ;
 
 
 # apps
 brew install \
-  1password \
-  cyberduck \
   ollama \
   porting-kit \
   rocket \

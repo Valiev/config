@@ -47,7 +47,7 @@ return {
     opts = {
       signs = true,
       highlight = {
-        pattern = { [[.*<(KEYWORDS)\s*:]], [[.*(KEYWORDS)\s*]] },
+        pattern = { [[.*<(KEYWORDS)\s*:]], [[.*(KEYWORDS)\s*:]] },
       },
       search = {
         pattern = [[\b(KEYWORDS):\b]]

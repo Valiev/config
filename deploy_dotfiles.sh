@@ -11,6 +11,7 @@ for package in \
   alacritty \
   nvim \
   tmux \
-  git;
+  git \
+  herdr;
   do stow $package -t ~ -vv;
 done

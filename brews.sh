@@ -27,6 +27,7 @@ brew install \
 brew install \
   iterm2 \
   tmux \
+  herdr \
   tpm \
   reattach-to-user-namespace \
   font-hack-nerd-font \

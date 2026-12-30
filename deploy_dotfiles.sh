@@ -13,5 +13,11 @@ for package in \
   tmux \
   git \
   herdr;
-  do stow $package -t ~ -vv;
+do
+  if [[ $package == zsh && -f ~/.zshrc && ! -L ~/.zshrc ]]; then
+    echo "Keeping local ~/.zshrc"
+    stow --ignore='^\.zshrc$' zsh -t ~ -vv
+  else
+    stow "$package" -t ~ -vv
+  fi
 done
